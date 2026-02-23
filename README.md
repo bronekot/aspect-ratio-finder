@@ -8,21 +8,42 @@ This program helps find a simple aspect ratio (e.g., 16:9, 4:3) that most closel
 
 ## Usage
 
-Modify the `w` and `h` variables in `src/main.rs` to your desired resolution and run:
+### With command-line arguments
 
 ```bash
-cargo run
+aspect-ratio-finder 1920 1080
+aspect-ratio-finder 1920x1080
+aspect-ratio-finder 2560X1080
+```
+
+### Interactive mode
+
+Run without arguments to enter resolution interactively:
+
+```bash
+aspect-ratio-finder
+Enter resolution (e.g. 1920x1080): 1920x1080
+```
+
+Supported input formats: `1920x1080`, `1920X1080`, `1920:1080`, `1920 1080`.
+
+### With cargo
+
+```bash
+cargo run -- 1920 1080
+cargo run -- 1920x1080
+cargo run               # interactive mode
 ```
 
 ## Example Output
 
-For resolution 7680x4320 (8K):
+For resolution 1920x1080 (Full HD):
 
 ```
-7680x4320
-Best aspect ratio     : 16:9 (target: 1.777... find: 1.777...)
+Resolution: 1920x1080
+Best aspect ratio     : 16:9 (target: 1.7777778 found: 1.7777778)
 Exact match found!
-Best aspect ratio 9-10: 16:9 (target: 1.777... find: 1.777...)
+Best aspect ratio 9-10: 16:9 (target: 1.7777778 found: 1.7777778)
 Exact match found!
 ```
 
